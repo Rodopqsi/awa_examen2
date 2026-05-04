@@ -110,4 +110,65 @@
     </div>
   </div>
 </section>
+
+<section class="section fade-in">
+  <div class="section-head">
+    <div>
+      <p class="pill">Contenido dinamico</p>
+      <h2 class="section-title">Cursos recientes</h2>
+    </div>
+    <a class="btn btn-outline-dark" href="/cursos">Ver todos</a>
+  </div>
+  <% if (cursos && cursos.length > 0) { %>
+    <div class="cards stagger">
+      <% cursos.forEach((curso, index) => { %>
+        <article class="card-neo float-card" style="--delay: <%= index * 0.08 %>s">
+          <div class="card-top">
+            <span class="chip">Curso</span>
+            <span class="badge-soft">ID <%= curso.id_curso %></span>
+          </div>
+          <h3><%= curso.titulo %></h3>
+          <p class="card-muted">Duracion: <%= curso.duracion %></p>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="content-card">No hay cursos para mostrar.</div>
+  <% } %>
+</section>
+
+<section class="section fade-in">
+  <div class="section-head">
+    <div>
+      <p class="pill">Contenido dinamico</p>
+      <h2 class="section-title">Materiales recientes</h2>
+    </div>
+    <a class="btn btn-outline-dark" href="/materiales">Ver todos</a>
+  </div>
+  <% if (materiales && materiales.length > 0) { %>
+    <div class="gallery-grid stagger">
+      <% materiales.forEach((material, index) => { %>
+        <article class="gallery-card" style="--delay: <%= index * 0.08 %>s">
+          <div class="gallery-media">
+            <% if (material.archivo_img) { %>
+              <img src="/uploads/materiales/<%= material.archivo_img %>" alt="Imagen" />
+            <% } else { %>
+              <div class="media-placeholder">Sin imagen</div>
+            <% } %>
+          </div>
+          <div class="gallery-body">
+            <div class="card-top">
+              <span class="chip">Material</span>
+              <span class="badge-soft"><%= material.tipo %></span>
+            </div>
+            <h3><%= material.nombre %></h3>
+            <p class="card-muted">Curso: <%= material.curso_titulo %></p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  <% } else { %>
+    <div class="content-card">No hay materiales para mostrar.</div>
+  <% } %>
+</section>
 <%- include('partials/footer') %>
