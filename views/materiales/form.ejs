@@ -1,0 +1,63 @@
+<%- include('../partials/header', { title: title, success: '', error: error }) %>
+<section class="page-header">
+  <div>
+    <p class="kicker">Formulario</p>
+    <h1 class="page-title"><%= isEdit ? 'Editar material' : 'Nuevo material' %></h1>
+    <p class="page-subtitle">Sube imagenes y relaciona el material al curso.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="/materiales">Volver</a>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="content-card">
+    <form method="POST" enctype="multipart/form-data" action="<%= isEdit ? '/materiales/' + material.id_material + '?_method=PUT' : '/materiales' %>">
+      <div class="form-grid">
+        <div>
+          <label class="form-label" for="nombre">Nombre</label>
+          <input class="form-control" id="nombre" name="nombre" type="text" value="<%= material.nombre %>" required />
+        </div>
+        <div>
+          <label class="form-label" for="tipo">Tipo</label>
+          <input class="form-control" id="tipo" name="tipo" type="text" value="<%= material.tipo %>" required />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div>
+          <label class="form-label" for="id_curso">Curso</label>
+          <select class="form-select" id="id_curso" name="id_curso" required>
+            <option value="">Selecciona un curso</option>
+            <% cursos.forEach((curso) => { %>
+              <option value="<%= curso.id_curso %>" <%= String(material.id_curso) === String(curso.id_curso) ? 'selected' : '' %>>
+                <%= curso.titulo %>
+              </option>
+            <% }) %>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="archivo_img">Imagen</label>
+          <input class="form-control" id="archivo_img" name="archivo_img" type="file" accept="image/*" <%= isEdit ? '' : 'required' %> />
+          <% if (isEdit && material.archivo_img) { %>
+            <div class="mt-2">
+              <img class="thumb" src="/uploads/materiales/<%= material.archivo_img %>" alt="Imagen actual" />
+            </div>
+          <% } %>
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-outline-secondary" href="/materiales">Cancelar</a>
+      </div>
+    </form>
+  </div>
+  <aside class="side-card">
+    <h3 class="side-title">Checklist</h3>
+    <ul class="helper-list">
+      <li>Imagen maximo 2MB (png, jpg, webp).</li>
+      <li>Elige un curso valido antes de guardar.</li>
+      <li>En edicion, la imagen es opcional.</li>
+    </ul>
+  </aside>
+</section>
+<%- include('../partials/footer') %>

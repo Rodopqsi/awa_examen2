@@ -1,0 +1,41 @@
+<%- include('../partials/header', { title: title, success: '', error: error }) %>
+<section class="page-header">
+  <div>
+    <p class="kicker">Formulario</p>
+    <h1 class="page-title"><%= isEdit ? 'Editar curso' : 'Nuevo curso' %></h1>
+    <p class="page-subtitle">Completa los datos esenciales del curso.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-outline-secondary" href="/cursos">Volver</a>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="content-card">
+    <form method="POST" action="<%= isEdit ? '/cursos/' + curso.id_curso + '?_method=PUT' : '/cursos' %>">
+      <div class="form-grid">
+        <div>
+          <label class="form-label" for="titulo">Titulo</label>
+          <input class="form-control" id="titulo" name="titulo" type="text" value="<%= curso.titulo %>" required />
+        </div>
+        <div>
+          <label class="form-label" for="duracion">Duracion</label>
+          <input class="form-control" id="duracion" name="duracion" type="text" value="<%= curso.duracion %>" required />
+        </div>
+      </div>
+      <div class="d-flex gap-2 mt-3">
+        <button class="btn btn-primary" type="submit">Guardar</button>
+        <a class="btn btn-outline-secondary" href="/cursos">Cancelar</a>
+      </div>
+    </form>
+  </div>
+  <aside class="side-card">
+    <h3 class="side-title">Recomendaciones</h3>
+    <ul class="helper-list">
+      <li>Usa titulos cortos y descriptivos.</li>
+      <li>La duracion puede ser semanas, horas o meses.</li>
+      <li>Evita caracteres especiales innecesarios.</li>
+    </ul>
+  </aside>
+</section>
+<%- include('../partials/footer') %>

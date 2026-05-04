@@ -1,0 +1,56 @@
+<%- include('../partials/header', { title: title, success: success, error: error }) %>
+<section class="page-header">
+  <div>
+    <p class="kicker">Gestion academica</p>
+    <h1 class="page-title">Cursos</h1>
+    <p class="page-subtitle">Crea, edita y organiza la tabla principal.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="/cursos/new">Nuevo curso</a>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="content-card">
+    <% if (cursos.length === 0) { %>
+      <div class="alert alert-warning mb-0">No hay cursos registrados.</div>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Titulo</th>
+              <th>Duracion</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% cursos.forEach((curso) => { %>
+              <tr>
+                <td><%= curso.id_curso %></td>
+                <td><%= curso.titulo %></td>
+                <td><%= curso.duracion %></td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-secondary" href="/cursos/<%= curso.id_curso %>/edit">Editar</a>
+                  <form class="d-inline" method="POST" action="/cursos/<%= curso.id_curso %>?_method=DELETE">
+                    <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Eliminar curso?')">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+  <aside class="side-card">
+    <h3 class="side-title">Guia rapida</h3>
+    <ul class="helper-list">
+      <li>Agrega cursos base antes de crear materiales.</li>
+      <li>La duracion es texto libre (ej: 6 semanas).</li>
+      <li>No puedes borrar cursos con materiales activos.</li>
+    </ul>
+  </aside>
+</section>
+<%- include('../partials/footer') %>

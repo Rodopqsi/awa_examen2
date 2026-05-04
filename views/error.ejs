@@ -1,0 +1,7 @@
+<%- include('partials/header', { title: title, success: '', error: '' }) %>
+<div class="alert alert-danger">
+  <h4 class="alert-heading">Ocurrio un error</h4>
+  <p><%= message %></p>
+</div>
+<a class="btn btn-primary" href="/">Volver al inicio</a>
+<%- include('partials/footer') %>

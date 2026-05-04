@@ -1,0 +1,66 @@
+<%- include('../partials/header', { title: title, success: success, error: error }) %>
+<section class="page-header">
+  <div>
+    <p class="kicker">Biblioteca visual</p>
+    <h1 class="page-title">Materiales</h1>
+    <p class="page-subtitle">Gestiona archivos e imagenes por cada curso.</p>
+  </div>
+  <div class="page-actions">
+    <a class="btn btn-primary" href="/materiales/new">Nuevo material</a>
+  </div>
+</section>
+
+<section class="content-grid">
+  <div class="content-card">
+    <% if (materiales.length === 0) { %>
+      <div class="alert alert-warning mb-0">No hay materiales registrados.</div>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table table-striped align-middle mb-0">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Curso</th>
+              <th>Imagen</th>
+              <th class="text-end">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% materiales.forEach((material) => { %>
+              <tr>
+                <td><%= material.id_material %></td>
+                <td><%= material.nombre %></td>
+                <td><%= material.tipo %></td>
+                <td><%= material.curso_titulo %></td>
+                <td>
+                  <% if (material.archivo_img) { %>
+                    <img class="thumb" src="/uploads/materiales/<%= material.archivo_img %>" alt="Imagen" />
+                  <% } else { %>
+                    <span class="text-muted">Sin imagen</span>
+                  <% } %>
+                </td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-secondary" href="/materiales/<%= material.id_material %>/edit">Editar</a>
+                  <form class="d-inline" method="POST" action="/materiales/<%= material.id_material %>?_method=DELETE">
+                    <button class="btn btn-sm btn-outline-danger" type="submit" onclick="return confirm('Eliminar material?')">Eliminar</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </div>
+  <aside class="side-card">
+    <h3 class="side-title">Buenas practicas</h3>
+    <ul class="helper-list">
+      <li>Usa imagenes cuadradas para un mejor grid.</li>
+      <li>Define el tipo del material (pdf, video, etc).</li>
+      <li>Verifica que el curso exista antes de crear.</li>
+    </ul>
+  </aside>
+</section>
+<%- include('../partials/footer') %>

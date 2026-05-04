@@ -1,0 +1,113 @@
+<%- include('partials/header', { title: title, success: '', error: '' }) %>
+<section class="hero fade-in">
+  <div class="hero-content">
+    <div>
+      <p class="badge-tag">Express + PostgreSQL</p>
+      <h1>CRUD de Cursos y Materiales</h1>
+      <p class="lead">
+        Gestiona cursos y materiales con imagen, relacion entre tablas y una
+        interfaz lista para evaluacion.
+      </p>
+      <div class="d-flex gap-2 flex-wrap">
+        <a class="btn btn-primary" href="/cursos">Gestionar cursos</a>
+        <a class="btn btn-outline-light" href="/materiales">Gestionar materiales</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="stat">
+        <span class="stat-label">Tablas</span>
+        <span class="stat-value">Cursos + Materiales</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Imagenes</span>
+        <span class="stat-value">Carga con Multer</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Hosting</span>
+        <span class="stat-value">Render Ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="section-head">
+    <div>
+      <p class="pill">Funcionalidades principales</p>
+      <h2 class="section-title">Todo lo necesario para el examen</h2>
+    </div>
+    <p class="section-lead">
+      CRUD completo, relacion entre tablas y carga de imagen en un mismo flujo.
+    </p>
+  </div>
+  <div class="cards">
+    <article class="card-neo">
+      <h3>CRUD Cursos</h3>
+      <p>Alta, edicion, listado y eliminacion con validacion basica.</p>
+      <span class="chip">Tabla cursos</span>
+    </article>
+    <article class="card-neo">
+      <h3>CRUD Materiales</h3>
+      <p>Materiales ligados a cursos, con imagen obligatoria al crear.</p>
+      <span class="chip">Tabla materiales</span>
+    </article>
+    <article class="card-neo">
+      <h3>Relacion visible</h3>
+      <p>Se muestra el curso asociado a cada material con JOIN.</p>
+      <span class="chip">FK + JOIN</span>
+    </article>
+    <article class="card-neo">
+      <h3>Imagenes</h3>
+      <p>Subida con Multer, vista previa en la edicion y galeria.</p>
+      <span class="chip">/uploads</span>
+    </article>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="split">
+    <div class="panel">
+      <p class="pill">Flujo del sistema</p>
+      <h2 class="section-title">Como trabaja el CRUD</h2>
+      <ul class="flow">
+        <li><span>1</span>Creas un curso con titulo y duracion.</li>
+        <li><span>2</span>Agregas un material y eliges el curso.</li>
+        <li><span>3</span>Subes la imagen del material.</li>
+        <li><span>4</span>Visualizas la relacion en la tabla.</li>
+      </ul>
+    </div>
+    <div class="panel panel-accent">
+      <p class="pill light">Acciones rapidas</p>
+      <div class="action-grid">
+        <a class="action-card" href="/cursos">
+          <h4>Nuevo curso</h4>
+          <p>Gestiona la tabla principal.</p>
+        </a>
+        <a class="action-card" href="/materiales">
+          <h4>Nuevo material</h4>
+          <p>Carga imagen y relaciona curso.</p>
+        </a>
+        <div class="action-card muted">
+          <h4>Hosting</h4>
+          <p>Listo para Render con PostgreSQL.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section fade-in">
+  <div class="banner">
+    <div>
+      <h2 class="section-title">Interfaz clara, secciones y estilo</h2>
+      <p class="section-lead">
+        Diseño enfocado en lectura rapida para evaluar el proyecto.
+      </p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn btn-dark" href="/cursos">Ver cursos</a>
+      <a class="btn btn-outline-dark" href="/materiales">Ver materiales</a>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>
